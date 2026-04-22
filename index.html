@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+body {
+    margin: 0;
+    background: #0b0f14;
+    color: white;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    max-width: 500px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="title">Hey… don’t rush this</h1>
+    <p id="text"></p>
+    <button id="btn">Continue</button>
+</div>
+
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let step = 0;
+
+const title = document.getElementById("title");
+const text = document.getElementById("text");
+const btn = document.getElementById("btn");
+const music = document.getElementById("music");
+
+btn.addEventListener("click", function() {
+    step++;
+
+    if(step === 1){
+        music.play().catch(()=>{});
+        title.innerText = "I wanted to do something different";
+        text.innerText = "Not just a normal message… not just a text.";
+    }
+
+    else if(step === 2){
+        title.innerText = "You’re different";
+        text.innerText = "It’s not just how you look… it’s how you think. That’s rare.";
+    }
+
+    else if(step === 3){
+        title.innerText = "And honestly…";
+        text.innerText = "I’m really glad I met you.";
+    }
+
+    else if(step === 4){
+        title.innerText = "Happy Birthday ❤️";
+        text.innerText = "Smile more, stress less, and enjoy your day.";
+        btn.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
